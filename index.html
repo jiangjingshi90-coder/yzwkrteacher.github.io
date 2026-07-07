@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>“语”宙五口人老师 · HSK 2</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">中</div>
+          <div>
+            <h1>“语”宙五口人老师</h1>
+            <p>泰国初级学习者 · HSK 1-2 口语练习</p>
+          </div>
+        </div>
+        <div class="status-row" aria-label="当前状态">
+          <span id="voiceStatus" class="status-pill">语音未开始 · ยังไม่เริ่มเสียง</span>
+          <span id="memoryStatus" class="status-pill">记忆已开启 · เปิดความจำ</span>
+          <button id="newConversation" class="new-chat-button" type="button">
+            <span>新对话</span><small>เริ่มใหม่</small>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="coach-panel" aria-label="口语练习">
+          <div class="topic-strip" role="tablist" aria-label="练习主题">
+            <button class="topic-button is-active" data-topic="greeting" type="button"><span>问好</span><small>ทักทาย</small></button>
+            <button class="topic-button" data-topic="study" type="button"><span>学习</span><small>ศึกษา</small></button>
+            <button class="topic-button" data-topic="weather" type="button"><span>天气</span><small>อากาศ</small></button>
+            <button class="topic-button" data-topic="travel" type="button"><span>旅游</span><small>เที่ยว</small></button>
+            <button class="topic-button" data-topic="food" type="button"><span>饮食</span><small>อาหาร</small></button>
+            <button class="topic-button" data-topic="shopping" type="button"><span>购物</span><small>ซื้อของ</small></button>
+          </div>
+
+          <div id="chatLog" class="chat-log" aria-live="polite"></div>
+
+          <form id="chatForm" class="composer">
+            <label class="sr-only" for="studentInput">学生回答</label>
+            <textarea
+              id="studentInput"
+              rows="2"
+              placeholder="请用中文回答老师的问题，也可以点麦克风说话，系统会等你最多30秒"
+            ></textarea>
+            <div class="composer-actions">
+              <button id="listenButton" class="icon-button" type="button" title="开始或停止语音输入" aria-label="开始或停止语音输入">
+                <span aria-hidden="true">Mic</span>
+              </button>
+              <button id="speakToggle" class="icon-button is-on" type="button" title="打开或关闭老师语音" aria-label="打开或关闭老师语音">
+                <span aria-hidden="true">Sound</span>
+              </button>
+              <button class="primary-button" type="submit">发送</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="side-panel" aria-label="智能体工具">
+          <section class="tool-block">
+            <h2><span>学习者记忆</span><small>ความจำผู้เรียน</small></h2>
+            <div class="memory-grid">
+              <label>
+                <span>名字 <small>ชื่อ</small></span>
+                <input id="studentName" type="text" placeholder="例如：安娜 / เช่น อันนา" />
+              </label>
+              <label>
+                <span>语音识别 <small>การรู้จำเสียง</small></span>
+                <select id="recognitionLang">
+                  <option value="zh-CN">中文（จีน）</option>
+                  <option value="th-TH">泰语（ไทย）</option>
+                </select>
+              </label>
+            </div>
+            <button id="saveProfile" class="secondary-button" type="button"><span>保存记忆</span><small>บันทึก</small></button>
+          </section>
+
+          <section class="tool-block">
+            <h2><span>词汇记录</span><small>บันทึกคำศัพท์</small></h2>
+            <div id="vocabList" class="vocab-list"></div>
+            <button id="clearVocab" class="secondary-button danger" type="button"><span>清空词汇</span><small>ล้างคำศัพท์</small></button>
+          </section>
+
+          <section class="tool-block">
+            <h2><span>读文件</span><small>อ่านไฟล์</small></h2>
+            <label>
+              <span>练习材料 <small>เอกสารฝึกพูด</small></span>
+            </label>
+            <input id="fileInput" class="file-input" type="file" accept=".txt,.md,.csv,.json" />
+            <div id="fileSummary" class="file-summary">还没有读取文件。<br><small>ยังไม่ได้อ่านไฟล์</small></div>
+          </section>
+
+          <section class="tool-block">
+            <h2><span>联网搜索</span><small>ค้นหาออนไลน์</small></h2>
+            <div class="search-row">
+              <input id="searchQuery" type="search" placeholder="输入中文词或主题 / ใส่คำหรือหัวข้อ" />
+              <button id="searchButton" class="secondary-button" type="button"><span>搜索</span><small>ค้นหา</small></button>
+            </div>
+            <div id="searchOutput" class="search-output">还没有搜索。<br><small>ยังไม่ได้ค้นหา</small></div>
+            <p class="tool-note">会打开浏览器搜索页，方便老师查资料或例句。<br><small>เปิดหน้าค้นหา เพื่อดูข้อมูลหรือประโยคตัวอย่าง</small></p>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
